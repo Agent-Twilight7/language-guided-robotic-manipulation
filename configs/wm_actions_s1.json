@@ -1,0 +1,20 @@
+{
+  "name": "wm_actions_s1",
+  "features": "data/features/dinov2_small_stride3",
+  "split_file": "configs/split_v2.json",
+  "horizon": 15,
+  "steps": null,
+  "batch_size": 64,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "warmup_steps": 200,
+  "log_freq": 100,
+  "d_model": 256,
+  "num_layers": 4,
+  "num_heads": 4,
+  "dropout": 0.1,
+  "eval_seed": 0,
+  "high_motion_quantile": 0.75,
+  "use_actions": true,
+  "seed": 1
+}
