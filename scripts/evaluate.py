@@ -26,6 +26,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from src.utils.winperf import disable_power_throttling  # noqa: E402
+
+disable_power_throttling()  # see src/utils/winperf.py
+
 from src.dataset.splits import load_split  # noqa: E402
 from src.evaluation.evaluator import EvalConfig, evaluate  # noqa: E402
 from src.utils.common import PROJECT_ROOT, environment_info, read_json, setup_logging, write_json  # noqa: E402

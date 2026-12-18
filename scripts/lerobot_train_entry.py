@@ -3,6 +3,7 @@
 After every checkpoint, LeRobot points `checkpoints/last` at the newest step via a symlink.
 Creating symlinks on Windows needs admin rights or Developer Mode, so training crashes after
 the first save. Here we swap in a directory *junction* (no special rights needed) on Windows.
+It also opts the process (and its DataLoader workers) out of Windows power throttling.
 Everything else is the unmodified upstream training script; arguments pass straight through.
 """
 
@@ -11,6 +12,12 @@ from __future__ import annotations
 import os
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.utils.winperf import disable_power_throttling  # noqa: E402
+
+disable_power_throttling()  # see src/utils/winperf.py
 
 
 def _update_last_checkpoint_windows(checkpoint_dir: Path) -> None:

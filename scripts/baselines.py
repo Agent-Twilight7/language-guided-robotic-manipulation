@@ -19,6 +19,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from src.utils.winperf import disable_power_throttling  # noqa: E402
+
+disable_power_throttling()  # see src/utils/winperf.py
+
 from lerobot.datasets.lerobot_dataset import LeRobotDataset, LeRobotDatasetMetadata  # noqa: E402
 
 from src.dataset.splits import load_split  # noqa: E402
