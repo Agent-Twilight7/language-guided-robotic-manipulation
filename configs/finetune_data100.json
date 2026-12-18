@@ -1,0 +1,16 @@
+{
+  "name": "finetune_data100",
+  "pretrained_model": "lerobot/smolvla_base",
+  "dataset": "lerobot/svla_so100_pickplace",
+  "split_file": "configs/split.json",
+  "train_fraction": 1.0,
+  "steps": 5000,
+  "warmup_steps": 500,
+  "batch_size": 16,
+  "lr": 1e-4,
+  "log_freq": 50,
+  "save_freq": 1000,
+  "num_workers": 8,
+  "seed": 1000,
+  "mixed_precision": "bf16"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "smoke_test",
+  "pretrained_model": "lerobot/smolvla_base",
+  "dataset": "lerobot/svla_so100_pickplace",
+  "split_file": "configs/split.json",
+  "train_fraction": 1.0,
+  "steps": 20,
+  "warmup_steps": 2,
+  "batch_size": 8,
+  "lr": 1e-4,
+  "log_freq": 5,
+  "save_freq": 10,
+  "num_workers": 4,
+  "seed": 1000,
+  "mixed_precision": "bf16"
+}

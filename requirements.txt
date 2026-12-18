@@ -1,0 +1,15 @@
+# Top-level dependencies (exact versions used for the reported results).
+# Full transitive lock: requirements-lock.txt
+# PyTorch with CUDA 12.6 wheels comes from the PyTorch index (see scripts/setup_env.*):
+#   pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1
+torchvision==0.29.1
+lerobot[smolvla,dataset,training]==0.7.1
+transformers==5.22.2
+datasets==5.2.0
+numpy==2.5.5
+pandas==3.1.2
+matplotlib==3.11.2
+opencv-python-headless==4.14.0.94
+pytest==9.2.0
+ipykernel==7.4.0

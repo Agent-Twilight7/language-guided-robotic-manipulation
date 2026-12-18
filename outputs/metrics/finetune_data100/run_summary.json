@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "duration_s": 3107.8,
+  "duration_h": 0.863,
+  "resumes": [
+    {
+      "attempt": 0,
+      "from_step": "001000",
+      "time": "2026-12-18 00:49:41"
+    }
+  ]
+}

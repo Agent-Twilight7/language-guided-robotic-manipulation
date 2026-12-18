@@ -1,0 +1,180 @@
+{
+  "repo_id": "lerobot/svla_so100_pickplace",
+  "codebase_version": "v3.0",
+  "total_episodes": 50,
+  "total_frames": 19631,
+  "fps": 30,
+  "features": {
+    "action": {
+      "dtype": "float32",
+      "shape": [
+        6
+      ],
+      "names": [
+        "main_shoulder_pan",
+        "main_shoulder_lift",
+        "main_elbow_flex",
+        "main_wrist_flex",
+        "main_wrist_roll",
+        "main_gripper"
+      ]
+    },
+    "observation.state": {
+      "dtype": "float32",
+      "shape": [
+        6
+      ],
+      "names": [
+        "main_shoulder_pan",
+        "main_shoulder_lift",
+        "main_elbow_flex",
+        "main_wrist_flex",
+        "main_wrist_roll",
+        "main_gripper"
+      ]
+    },
+    "observation.images.top": {
+      "dtype": "video",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channels"
+      ]
+    },
+    "observation.images.wrist": {
+      "dtype": "video",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channels"
+      ]
+    },
+    "timestamp": {
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "frame_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "episode_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "task_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    }
+  },
+  "camera_keys": [
+    "observation.images.top",
+    "observation.images.wrist"
+  ],
+  "tasks": [
+    "Pick up the cube and place it in the box."
+  ],
+  "episode_length_frames": {
+    "min": 326,
+    "mean": 392.62,
+    "max": 575
+  },
+  "stats": {
+    "observation.state": {
+      "mean": [
+        14.472,
+        -55.77,
+        54.386,
+        63.226,
+        85.842,
+        9.354
+      ],
+      "std": [
+        27.933,
+        35.365,
+        20.953,
+        16.808,
+        12.419,
+        9.769
+      ],
+      "min": [
+        -37.178,
+        -89.824,
+        -46.494,
+        9.932,
+        56.689,
+        -0.207
+      ],
+      "max": [
+        72.422,
+        41.924,
+        75.059,
+        95.713,
+        123.135,
+        34.669
+      ]
+    },
+    "action": {
+      "mean": [
+        14.511,
+        -56.449,
+        53.316,
+        62.961,
+        85.831,
+        7.782
+      ],
+      "std": [
+        27.987,
+        34.99,
+        21.464,
+        16.911,
+        12.478,
+        9.546
+      ],
+      "min": [
+        -37.178,
+        -89.473,
+        -49.043,
+        9.668,
+        56.25,
+        0.0
+      ],
+      "max": [
+        72.773,
+        41.133,
+        74.619,
+        96.592,
+        123.574,
+        34.931
+      ]
+    }
+  }
+}

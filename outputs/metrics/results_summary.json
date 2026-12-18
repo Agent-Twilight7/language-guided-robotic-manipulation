@@ -1,0 +1,155 @@
+{
+  "runs": {
+    "baseline_pretrained": {
+      "val_loss": 0.6479970987231087,
+      "mse": 384.3011779785156,
+      "mae": 13.384736061096191,
+      "first_step_mae": 3.347109794616699,
+      "normalized_mse": 0.813302285168592,
+      "normalized_mae": 0.6506550370446648,
+      "per_dim_mae": [
+        18.851228713989258,
+        24.500795364379883,
+        10.315991401672363,
+        11.55097484588623,
+        8.702248573303223,
+        6.387185096740723
+      ],
+      "num_samples": 381,
+      "train_episodes": "0 (zero-shot)"
+    },
+    "finetune_data25": {
+      "val_loss": 0.39728113504376,
+      "mse": 78.8138198852539,
+      "mae": 5.239336013793945,
+      "first_step_mae": 1.6767830848693848,
+      "normalized_mse": 0.22368698881297644,
+      "normalized_mae": 0.2817336884954271,
+      "per_dim_mae": [
+        5.825197219848633,
+        7.383950710296631,
+        5.243976593017578,
+        4.726710319519043,
+        4.771649360656738,
+        3.484531879425049
+      ],
+      "num_samples": 381,
+      "train_episodes": 10
+    },
+    "finetune_data50": {
+      "val_loss": 0.1989385815058637,
+      "mse": 45.25772476196289,
+      "mae": 4.111109733581543,
+      "first_step_mae": 1.5374013185501099,
+      "normalized_mse": 0.14143579870228384,
+      "normalized_mae": 0.22428455479345452,
+      "per_dim_mae": [
+        4.574570178985596,
+        5.5925092697143555,
+        3.8980154991149902,
+        3.948803663253784,
+        3.6396803855895996,
+        3.0130794048309326
+      ],
+      "num_samples": 381,
+      "train_episodes": 20
+    },
+    "finetune_data100": {
+      "val_loss": 0.13340782267078172,
+      "mse": 41.83754348754883,
+      "mae": 3.8772048950195312,
+      "first_step_mae": 1.4807246923446655,
+      "normalized_mse": 0.12474633527678143,
+      "normalized_mae": 0.2095100569944314,
+      "per_dim_mae": [
+        4.1280622482299805,
+        5.532379627227783,
+        3.7950241565704346,
+        3.7615582942962646,
+        3.297074317932129,
+        2.7491297721862793
+      ],
+      "num_samples": 381,
+      "train_episodes": 40
+    },
+    "finetune_holdout_pos1": {
+      "val_loss": 0.17046620729782685,
+      "mse": 50.861019134521484,
+      "mae": 4.276428699493408,
+      "first_step_mae": 1.5333420038223267,
+      "normalized_mse": 0.14910434454954583,
+      "normalized_mae": 0.23024093727471814,
+      "per_dim_mae": [
+        4.423367500305176,
+        6.116408824920654,
+        4.4029011726379395,
+        4.229394435882568,
+        3.4988362789154053,
+        2.9876654148101807
+      ],
+      "num_samples": 381,
+      "train_episodes": 33
+    }
+  },
+  "experiment_a": {
+    "finetune_data25": {
+      "train_episodes": 10,
+      "mae": 5.239336013793945,
+      "val_loss": 0.39728113504376
+    },
+    "finetune_data50": {
+      "train_episodes": 20,
+      "mae": 4.111109733581543,
+      "val_loss": 0.1989385815058637
+    },
+    "finetune_data100": {
+      "train_episodes": 40,
+      "mae": 3.8772048950195312,
+      "val_loss": 0.13340782267078172
+    }
+  },
+  "experiment_b": {
+    "position_1_val_episodes": [
+      11,
+      16,
+      19
+    ],
+    "other_val_episodes": [
+      4,
+      9,
+      23,
+      25,
+      26,
+      29,
+      45
+    ],
+    "mae": {
+      "baseline_pretrained": {
+        "position_1_val": 14.245589256286621,
+        "other_positions_val": 13.02497386932373
+      },
+      "finetune_data100": {
+        "position_1_val": 3.5819270610809326,
+        "other_positions_val": 4.000611782073975
+      },
+      "finetune_holdout_pos1": {
+        "position_1_val": 4.563230037689209,
+        "other_positions_val": 4.1565728187561035
+      }
+    }
+  },
+  "seen_vs_unseen": {
+    "baseline_pretrained": {
+      "train_episodes_mae": 12.891558647155762,
+      "val_episodes_mae": 13.384736061096191,
+      "train_episodes_val_loss": 0.6455796874310982,
+      "val_episodes_val_loss": 0.6479970987231087
+    },
+    "finetune_data100": {
+      "train_episodes_mae": 2.9309818744659424,
+      "val_episodes_mae": 3.8772048950195312,
+      "train_episodes_val_loss": 0.07490423950923687,
+      "val_episodes_val_loss": 0.13340782267078172
+    }
+  }
+}
