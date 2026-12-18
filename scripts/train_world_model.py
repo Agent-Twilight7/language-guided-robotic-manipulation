@@ -187,7 +187,10 @@ def main() -> None:
     if args.overfit_check:
         rng = np.random.default_rng(cfg["seed"])
         one_batch = rng.choice(data.train, size=cfg["batch_size"], replace=False)
-        curve = train(model, data, {**cfg, "warmup_steps": 10, "log_freq": 50}, 500, one_batch, device)
+        # memorization test: no dropout, a fixed set of 64 samples, enough steps to fit them
+        ocfg = {**cfg, "dropout": 0.0, "lr": 1e-3, "warmup_steps": 20, "log_freq": 100}
+        model = build(ocfg, device)
+        curve = train(model, data, ocfg, 1500, one_batch, device)
         ratio = curve[-1]["loss"] / curve[0]["loss"]
         write_json({"first_loss": curve[0]["loss"], "last_loss": curve[-1]["loss"], "ratio": ratio,
                     "passed": ratio < 0.1, "curve": curve}, out_dir / "overfit_check.json")
