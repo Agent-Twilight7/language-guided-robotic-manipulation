@@ -79,6 +79,12 @@ The two rounds use **different validation episodes**, so their numbers cannot be
     45.0 min is inflated; the other runs took 36.6–38.2 min.
   * Five runs record `git_dirty: true`. The only uncommitted change while they ran was a timing
     correction in this document; no code changed.
+  * The `git_commit` hashes stored in `run_status.json` predate a history rewrite that removed local
+    file paths from committed logs. The code in those commits is unchanged. Old → new hashes:
+    `842acf8 → 675bdba` (v2_s1000_ep40), `0dce24f → 55affd5` (the other five runs), and
+    `36460ac → f9625cb` (smoke test).
+  * The 20-step smoke-test checkpoint was deleted after the runs. Its metrics and log are kept in
+    `outputs/metrics/v2_smoke_test/`.
 
 ### v2 results
 
