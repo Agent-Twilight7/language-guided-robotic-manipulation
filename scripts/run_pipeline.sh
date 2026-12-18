@@ -1,40 +1,26 @@
 #!/usr/bin/env bash
-# Full experiment pipeline, in order. Re-running skips stages whose outputs already exist.
-#   bash scripts/run_pipeline.sh
+# Full v2 pipeline, in order. Re-running skips stages whose outputs already exist.
+#   HF_HUB_OFFLINE=0 bash scripts/run_pipeline.sh   # first run must be online (model + data download)
+# The archived v1 runs used configs/v1/*.json with --split configs/split_v1.json; see docs/experiments.md.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-# Everything (model, dataset, tokenizer) is in the local HF cache after the first run; offline mode
-# avoids failures from transient network timeouts. Unset it for the very first run.
 export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"
-PY="${PYTHON:-./.venv/python.exe}"
-[ -x "$PY" ] || PY=python
+PY="${PY:-./.venv/python.exe}"; [ -x "$PY" ] || PY=./.venv/bin/python
+export PY
 
-# 0. Dataset inspection report and plots
+# 0. Dataset report, cube-position groups, stratified split
 [ -f outputs/metrics/dataset_report.json ] || "$PY" scripts/inspect_dataset.py
-
-# 1. Pretrained baseline on the held-out episodes (and on training episodes, for the seen/unseen gap)
-[ -f outputs/metrics/baseline_pretrained/eval_metrics.json ] || \
-  "$PY" scripts/evaluate.py --checkpoint lerobot/smolvla_base --name baseline_pretrained
-
-# 2. Fine-tuning runs: 100% / 50% / 25% of the training episodes (Experiment A), and a run with
-#    cube position 1 removed from training (Experiment B). Everything else identical.
-#    train.py skips finished runs and resumes interrupted ones from their last checkpoint.
 [ -f configs/position_groups.json ] || "$PY" scripts/detect_cube_positions.py
-for run in finetune_data100 finetune_data50 finetune_data25 finetune_holdout_pos1; do
-  "$PY" scripts/train.py --config "configs/${run}.json"
-  [ -f "outputs/metrics/${run}/eval_metrics.json" ] || \
-    "$PY" scripts/evaluate.py --checkpoint "outputs/checkpoints/${run}/checkpoints/last/pretrained_model" --name "$run"
-  # validation loss of every checkpoint (skips checkpoints already in val_curve.json)
-  "$PY" scripts/evaluate.py --run-dir "outputs/checkpoints/${run}" --name "$run" --loss-only
-done
+[ -f configs/split_v2.json ] || "$PY" scripts/make_split.py
 
-# 3. Seen vs. unseen episodes for the main model (train-split episodes, same stride)
-[ -f outputs/metrics/finetune_data100/eval_metrics_train.json ] || \
-  "$PY" scripts/evaluate.py --checkpoint outputs/checkpoints/finetune_data100/checkpoints/last/pretrained_model \
-    --name finetune_data100 --subset train --frame-stride 40
-[ -f outputs/metrics/baseline_pretrained/eval_metrics_train.json ] || \
-  "$PY" scripts/evaluate.py --checkpoint lerobot/smolvla_base --name baseline_pretrained --subset train --frame-stride 40
+# 1. References: pretrained model (zero-shot) and the two simple baselines, same frames and mask
+[ -f outputs/metrics/v2_pretrained/eval_metrics.json ] || \
+  "$PY" scripts/evaluate.py --checkpoint lerobot/smolvla_base --name v2_pretrained
+[ -f outputs/metrics/v2_baseline_hold/eval_metrics.json ] || "$PY" scripts/baselines.py
 
-# 4. Plots + results table
-"$PY" scripts/make_report.py
+# 2. SmolVLA fine-tuning: 10/20/40 episodes x seeds 1000/1001 (clean runs, evaluated, finalized)
+bash scripts/run_v2.sh
+
+# 3. World model: DINOv2 features -> overfit check -> with/without actions x 2 seeds -> report
+bash scripts/run_world_model.sh
 echo "PIPELINE DONE"

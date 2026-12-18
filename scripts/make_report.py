@@ -153,6 +153,27 @@ def vla_section(groups: dict) -> tuple[list[str], dict]:
     summary["per_position"] = pos_summary
     lines.append("")
 
+    # error vs. horizon table
+    steps = [1, 8, 15, 22, 29, 36, 43, 50]
+    lines += ["### MAE vs. step within the predicted chunk (°)", "",
+              "| Model | " + " | ".join(str(s) for s in steps) + " |", "|---" * (len(steps) + 1) + "|"]
+    hz_summary = {}
+    for r, label in REFS.items():
+        if refs[r] and "per_step_mae" in refs[r][0]:
+            c = refs[r][0]["per_step_mae"]
+            hz_summary[r] = [float(c[s - 1]) for s in steps]
+            lines.append(f"| {label} | " + " | ".join(fmt(c[s - 1]) for s in steps) + " |")
+    for n in SIZES:
+        curves = [runs[run_name(s, n)][0]["per_step_mae"] for s in SEEDS if run_name(s, n) in runs]
+        if curves:
+            c = np.mean(curves, axis=0)
+            hz_summary[f"ft_{n}"] = [float(c[s - 1]) for s in steps]
+            tag = "mean of 2 seeds" if len(curves) == 2 else "1 seed"
+            lines.append(f"| Fine-tuned, {n} episodes ({tag}) | " + " | ".join(fmt(c[s - 1]) for s in steps) + " |")
+    summary["horizon_steps"] = steps
+    summary["horizon_mae"] = hz_summary
+    lines.append("")
+
     # run info
     lines += ["### Training runs (clean mode: never resumed)", "",
               "| Run | Seed | Train episodes | Valid attempt | Attempt wall-clock (min) | Total wall-clock incl. failed attempts (min) | Peak GPU memory (GB, torch allocated) | Interruptions | Git commit |",
