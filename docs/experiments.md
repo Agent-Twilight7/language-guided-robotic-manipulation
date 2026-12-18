@@ -22,7 +22,7 @@ Every number below comes from files in `outputs/metrics/`. Each run directory ho
 | Run | Train episodes | Wall-clock | Notes |
 |---|---|---|---|
 | `smoke_test` | 40 | 1.4 min | 20 steps, batch 8; checks the pipeline end to end |
-| `finetune_data100` | 40 | 51.8 min | CUDA OOM at step 1473 (shared WDDM GPU). Auto-resumed from the step-1000 checkpoint; the loss at step 1050 matched the original run exactly. 8 data workers. |
+| `finetune_data100` | 40 | 51.8 min **for steps 1000–5000 only** | CUDA OOM at step 1473 (shared WDDM GPU). Resumed from the step-1000 checkpoint; the loss at step 1050 matched the original run exactly. The first launch's duration was overwritten, so the total time is unknown. 8 data workers (the other runs used 4). |
 | `finetune_data50` | 20 | 62.2 min | 4 data workers (lowered for system RAM; affects speed only) |
 | `finetune_data25` | 10 | 61.9 min | 4 data workers |
 | `finetune_holdout_pos1` | 33 | 62.3 min | 4 data workers |
