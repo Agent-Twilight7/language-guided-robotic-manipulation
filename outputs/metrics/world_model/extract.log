@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|##########| 223/223 [00:00<00:00, 3160.38it/s]
+2026-12-18 21:29:07,154 INFO lgrm: observation.images.top: 6559 frames in 52 s
+2026-12-18 21:29:57,352 INFO lgrm: observation.images.wrist: 6559 frames in 50 s
+2026-12-18 21:29:58,413 INFO lgrm: saved <PROJECT>\data\features\dinov2_small_stride3.npy (6559, 2, 64, 384) (0.64 GB)
