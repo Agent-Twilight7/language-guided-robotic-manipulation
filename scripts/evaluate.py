@@ -1,16 +1,17 @@
 """Evaluate a SmolVLA checkpoint on the held-out validation episodes.
 
 Examples:
-    # pretrained baseline (zero-shot on this dataset)
-    python scripts/evaluate.py --checkpoint lerobot/smolvla_base --name baseline_pretrained
+    # pretrained model (zero-shot on this dataset), v2 split
+    python scripts/evaluate.py --checkpoint lerobot/smolvla_base --name v2_pretrained
 
-    # fine-tuned checkpoint
+    # a fine-tuned clean run (the checkpoint path is recorded in outputs/metrics/<name>/run_status.json)
     python scripts/evaluate.py \
-        --checkpoint outputs/checkpoints/finetune_full/checkpoints/last/pretrained_model \
-        --name finetune_full
+        --checkpoint outputs/checkpoints/v2_s1000_ep40/attempt_1/checkpoints/003000/pretrained_model \
+        --name v2_s1000_ep40
 
-    # only the validation loss for every saved checkpoint of a run (for the val-loss curve)
-    python scripts/evaluate.py --run-dir outputs/checkpoints/finetune_full --loss-only --name finetune_full
+    # validation loss of every saved checkpoint of a v1 run (v1 split)
+    python scripts/evaluate.py --run-dir outputs/checkpoints/finetune_data100 --loss-only \
+        --name finetune_data100 --split configs/split_v1.json
 """
 
 from __future__ import annotations

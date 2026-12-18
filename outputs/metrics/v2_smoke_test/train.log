@@ -1,0 +1,294 @@
+
+===== attempt 1 (fresh start, 2026-12-18 17:05:02) =====
+W1218 17:05:09.785000 69204 site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+WARNING:lerobot.utils.import_utils:TorchCodec could not load the FFmpeg libraries.
+'torchcodec' is installed but cannot decode videos (see the error above). Falling back to 'pyav' as a default decoder.
+WARNING:lerobot.utils.import_utils:TorchCodec could not load the FFmpeg libraries.
+'torchcodec' is installed but cannot decode videos (see the error above). Falling back to 'pyav' as a default decoder.
+INFO 2026-12-18 17:05:15 ot_train.py:558 {'accelerator': {'activation_checkpointing': {'mode': <ActivationCheckpointingMode.NONE: 'none'>},
+                 'compile': {'backend': 'inductor',
+                             'enabled': False,
+                             'mode': None,
+                             'regional': True},
+                 'ddp': {'find_unused_parameters': True,
+                         'gradient_as_bucket_view': False,
+                         'static_graph': False},
+                 'fsdp': {'cpu_offload': False,
+                          'ignored_modules': None,
+                          'min_num_params': None,
+                          'mixed_precision_policy': {'cast_forward_inputs': True,
+                                                     'output_dtype': None,
+                                                     'param_dtype': None,
+                                                     'reduce_dtype': None},
+                          'reshard_after_forward': True,
+                          'wrap_modules': None},
+                 'grad_scaler': {'backoff_factor': 0.5,
+                                 'growth_factor': 2.0,
+                                 'growth_interval': 2000,
+                                 'init_scale': 65536.0},
+                 'gradient_accumulation': {'steps': 1,
+                                           'sync_each_batch': False},
+                 'init_process_group': {'backend': 'nccl',
+                                        'init_method': None,
+                                        'timeout': None},
+                 'mixed_precision': 'bf16'},
+ 'batch_size': 16,
+ 'checkpoint_format': <CheckpointFormat.SAFETENSORS: 'safetensors'>,
+ 'checkpoint_path': None,
+ 'cudnn_deterministic': False,
+ 'dataloader_multiprocessing_context': 'spawn',
+ 'dataset': {'depth_output_unit': 'mm',
+             'episodes': [4, 5, 14, 19, 23, 26, 31, 32, 42, 45],
+             'eval_split': 0.0,
+             'exclude_episodes': None,
+             'image_transforms': {'backend': 'dataloader',
+                                  'enable': False,
+                                  'gpu_chunk_size': 32,
+                                  'gpu_compile': True,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'affine': {'kwargs': {'degrees': [-5.0,
+                                                                            5.0],
+                                                                'translate': [0.05,
+                                                                              0.05]},
+                                                     'type': 'RandomAffine',
+                                                     'weight': 1.0},
+                                          'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': 'lerobot/svla_so100_pickplace',
+             'repo_type': 'dataset',
+             'return_uint8': False,
+             'revision': None,
+             'root': '<HF_CACHE>/lerobot/hub/datasets--lerobot--svla_so100_pickplace/snapshots/728583b5eaf9e739a7f119e2def466fa1d552402',
+             'storage_options': None,
+             'streaming': False,
+             'streaming_byte_budget_gb': 8.0,
+             'streaming_decode_threads': 2,
+             'streaming_decoded_queue_size': 8,
+             'streaming_episode_pool_size': None,
+             'streaming_native_http_connections': None,
+             'streaming_native_http_subranges': 1,
+             'streaming_prefetch_episodes': 8,
+             'streaming_sampling_strategy': <StreamingSamplingStrategy.REMAINING: 'remaining'>,
+             'streaming_sidecar_lock_timeout_s': 1800,
+             'subfolder': None,
+             'use_imagenet_stats': True,
+             'video_backend': 'pyav',
+             'video_decoder_cache_size': None},
+ 'ema': None,
+ 'env': None,
+ 'env_eval_freq': 0,
+ 'eval': {'batch_size': 16,
+          'max_episode_steps': None,
+          'n_episodes': 50,
+          'recording': False,
+          'recording_private': False,
+          'recording_repo_id': None,
+          'use_async_envs': True},
+ 'eval_steps': 0,
+ 'job': {'detach': False,
+         'image': 'cr.hf.co/lerobot/lerobot-images:latest-gpu',
+         'tags': [],
+         'target': None,
+         'timeout': '2d'},
+ 'job_name': 'v2_smoke_test',
+ 'log_freq': 5,
+ 'max_eval_samples': 0,
+ 'num_workers': 4,
+ 'optimizer': {'betas': [0.9, 0.95],
+               'eps': 1e-08,
+               'fused': None,
+               'grad_clip_norm': 10.0,
+               'lr': 0.0001,
+               'type': 'adamw',
+               'weight_decay': 1e-10},
+ 'output_dir': '<PROJECT>\\outputs\\checkpoints\\v2_smoke_test\\attempt_1',
+ 'parallelism': {'cfg_parallel': 1,
+                 'context_parallel': {'ring_degree': 1, 'ulysses_degree': 1},
+                 'dp_replicate': 1,
+                 'dp_shard': 1},
+ 'peft': None,
+ 'persistent_workers': True,
+ 'policy': {'adapt_to_pi_aloha': False,
+            'add_image_special_tokens': False,
+            'attention_mode': 'cross_attn',
+            'chunk_size': 50,
+            'compile_mode': 'max-autotune',
+            'compile_model': False,
+            'device': 'cuda',
+            'dtype': None,
+            'empty_cameras': 0,
+            'expert_width_multiplier': 0.75,
+            'freeze_vision_encoder': True,
+            'input_features': {'observation.images.camera1': {'shape': [3,
+                                                                        256,
+                                                                        256],
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.camera2': {'shape': [3,
+                                                                        256,
+                                                                        256],
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.camera3': {'shape': [3,
+                                                                        256,
+                                                                        256],
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': [6],
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'license': None,
+            'load_vlm_weights': True,
+            'max_action_dim': 32,
+            'max_period': 4.0,
+            'max_state_dim': 32,
+            'min_period': 0.004,
+            'n_action_steps': 50,
+            'n_obs_steps': 1,
+            'normalization_mapping': {'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>},
+            'num_expert_layers': 0,
+            'num_steps': 10,
+            'num_vlm_layers': 16,
+            'optimizer_betas': [0.9, 0.95],
+            'optimizer_eps': 1e-08,
+            'optimizer_fused': None,
+            'optimizer_grad_clip_norm': 10.0,
+            'optimizer_lr': 0.0001,
+            'optimizer_weight_decay': 1e-10,
+            'output_features': {'action': {'shape': [6],
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'pad_language_to': 'max_length',
+            'prefix_length': 0,
+            'pretrained_path': '<HF_CACHE>\\hub\\models--lerobot--smolvla_base\\snapshots\\5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6',
+            'pretrained_revision': None,
+            'private': None,
+            'push_to_hub': False,
+            'repo_id': None,
+            'resize_imgs_with_padding': [512, 512],
+            'rtc_config': None,
+            'scheduler_decay_lr': 2.5e-06,
+            'scheduler_decay_steps': 20,
+            'scheduler_warmup_steps': 2,
+            'self_attn_every_n_layers': 2,
+            'tags': None,
+            'tokenizer_max_length': 48,
+            'train_expert_only': True,
+            'train_state_proj': True,
+            'trust_remote_code': False,
+            'type': 'smolvla',
+            'use_amp': False,
+            'use_cache': True,
+            'use_delta_joint_actions_aloha': False,
+            'use_peft': False,
+            'vlm_model_name': 'HuggingFaceTB/SmolVLM2-500M-Video-Instruct'},
+ 'prefetch_factor': 4,
+ 'rename_map': {'observation.images.top': 'observation.images.camera1',
+                'observation.images.wrist': 'observation.images.camera2'},
+ 'resume': False,
+ 'reward_model': None,
+ 'sample_weighting': None,
+ 'save_checkpoint': True,
+ 'save_checkpoint_to_hub': False,
+ 'save_freq': 0,
+ 'scheduler': {'decay_lr': 2.5e-06,
+               'num_decay_steps': 20,
+               'num_warmup_steps': 2,
+               'peak_lr': 0.0001,
+               'type': 'cosine_decay_with_warmup'},
+ 'seed': 1000,
+ 'steps': 20,
+ 'tf32': True,
+ 'tolerance_s': 0.0001,
+ 'trackio': {'capture_console': True,
+             'disable_artifact': True,
+             'enable': False,
+             'private': None,
+             'project': 'lerobot',
+             'push_to_hub': True,
+             'resume': None,
+             'run_name': None,
+             'space_id': None},
+ 'use_policy_training_preset': True}
+INFO 2026-12-18 17:05:15 ot_train.py:577 Creating dataset
+INFO 2026-12-18 17:05:15 ot_train.py:616 Creating policy
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]
+Loading weights:   1%|1         | 5/489 [00:00<00:09, 49.16it/s]
+Loading weights:   2%|2         | 12/489 [00:00<00:08, 54.07it/s]
+Loading weights:   4%|3         | 18/489 [00:00<00:08, 53.19it/s]
+Loading weights:   5%|5         | 25/489 [00:00<00:07, 58.92it/s]
+Loading weights:   6%|6         | 31/489 [00:00<00:09, 49.49it/s]
+Loading weights:   8%|7         | 37/489 [00:00<00:10, 42.45it/s]
+Loading weights:  10%|#         | 51/489 [00:00<00:07, 60.48it/s]
+Loading weights:  12%|#1        | 58/489 [00:01<00:08, 49.71it/s]
+Loading weights:  13%|#3        | 64/489 [00:01<00:08, 48.52it/s]
+Loading weights:  15%|#4        | 71/489 [00:01<00:08, 51.20it/s]
+Loading weights:  16%|#5        | 77/489 [00:01<00:08, 49.49it/s]
+Loading weights:  17%|#6        | 83/489 [00:01<00:07, 51.37it/s]
+Loading weights:  21%|##        | 102/489 [00:01<00:04, 82.16it/s]
+Loading weights:  23%|##2       | 112/489 [00:01<00:04, 85.98it/s]
+Loading weights:  26%|##5       | 126/489 [00:01<00:03, 99.96it/s]
+Loading weights:  28%|##8       | 137/489 [00:02<00:03, 99.70it/s]
+Loading weights:  31%|###1      | 152/489 [00:02<00:03, 108.72it/s]
+Loading weights:  54%|#####3    | 264/489 [00:02<00:00, 384.84it/s]
+Loading weights: 100%|##########| 489/489 [00:02<00:00, 210.71it/s]
+INFO 2026-12-18 17:05:21 etrained.py:277 Loading weights from local directory
+INFO 2026-12-18 17:05:24 ot_train.py:711 Creating optimizer and scheduler
+INFO 2026-12-18 17:05:24 ot_train.py:777 Output dir: <PROJECT>\outputs\checkpoints\v2_smoke_test\attempt_1
+INFO 2026-12-18 17:05:24 ot_train.py:784 cfg.steps=20 (20)
+INFO 2026-12-18 17:05:24 ot_train.py:785 dataset.num_frames=3984 (4K)
+INFO 2026-12-18 17:05:24 ot_train.py:786 dataset.num_episodes=10
+INFO 2026-12-18 17:05:24 ot_train.py:787 Effective batch size: 16 x 1 dp workers x 1 grad accum = 16 (topology: dp_replicate=1, dp_shard=1)
+INFO 2026-12-18 17:05:24 ot_train.py:792 num_learnable_params=99880992 (100M)
+INFO 2026-12-18 17:05:24 ot_train.py:793 num_total_params=450046176 (450M)
+Reducing the number of VLM layers to 16 ...
+
+Training:   0%|          | 0/20 [00:00<?, ?step/s]INFO 2026-12-18 17:05:24 ot_train.py:841 Start offline training on a fixed dataset, with effective batch size: 16
+
+Training:   5%|5         | 1/20 [00:16<05:13, 16.52s/step]
+Training:  10%|#         | 2/20 [00:17<02:10,  7.22s/step]
+Training:  15%|#5        | 3/20 [00:17<01:12,  4.25s/step]
+Training:  20%|##        | 4/20 [00:18<00:45,  2.85s/step]
+Training:  25%|##5       | 5/20 [00:19<00:31,  2.08s/step]INFO 2026-12-18 17:05:44 ot_train.py:887 step:5 smpl:80 ep:0 epch:0.02 loss:0.533 grdn:7.879 lr:8.7e-05 data_s:2.277 prep_s:0.044 updt_s:1.550 step_s:3.872 smp/s:4 mem_gb:4.25 losses_after_forward:0.515 losses_after_in_ep_bound:0.506 losses_after_rm_padding:0.506
+
+Training:  30%|###       | 6/20 [00:20<00:22,  1.61s/step]
+Training:  35%|###5      | 7/20 [00:20<00:17,  1.32s/step]
+Training:  40%|####      | 8/20 [00:21<00:13,  1.12s/step]
+Training:  45%|####5     | 9/20 [00:22<00:10,  1.01step/s]
+Training:  50%|#####     | 10/20 [00:22<00:09,  1.10step/s]INFO 2026-12-18 17:05:47 ot_train.py:887 step:10 smpl:160 ep:0 epch:0.04 loss:0.468 grdn:6.266 lr:6.6e-05 data_s:0.004 prep_s:0.003 updt_s:0.699 step_s:0.707 smp/s:23 mem_gb:4.33 losses_after_forward:0.448 losses_after_in_ep_bound:0.437 losses_after_rm_padding:0.437
+
+Training:  55%|#####5    | 11/20 [00:23<00:07,  1.18step/s]
+Training:  60%|######    | 12/20 [00:24<00:06,  1.24step/s]
+Training:  65%|######5   | 13/20 [00:25<00:05,  1.29step/s]
+Training:  70%|#######   | 14/20 [00:25<00:04,  1.32step/s]
+Training:  75%|#######5  | 15/20 [00:26<00:03,  1.35step/s]INFO 2026-12-18 17:05:51 ot_train.py:887 step:15 smpl:240 ep:1 epch:0.06 loss:0.455 grdn:4.417 lr:3.0e-05 data_s:0.004 prep_s:0.004 updt_s:0.702 step_s:0.711 smp/s:22 mem_gb:4.33 losses_after_forward:0.434 losses_after_in_ep_bound:0.418 losses_after_rm_padding:0.418
+
+Training:  80%|########  | 16/20 [00:27<00:02,  1.37step/s]
+Training:  85%|########5 | 17/20 [00:27<00:02,  1.38step/s]
+Training:  90%|######### | 18/20 [00:28<00:01,  1.39step/s]
+Training:  95%|#########5| 19/20 [00:29<00:00,  1.39step/s]
+Training: 100%|##########| 20/20 [00:29<00:00,  1.40step/s]INFO 2026-12-18 17:05:54 ot_train.py:887 step:20 smpl:320 ep:1 epch:0.08 loss:0.399 grdn:3.845 lr:6.0e-06 data_s:0.004 prep_s:0.002 updt_s:0.702 step_s:0.709 smp/s:23 mem_gb:4.33 losses_after_forward:0.390 losses_after_in_ep_bound:0.379 losses_after_rm_padding:0.379
+INFO 2026-12-18 17:05:54 ot_train.py:929 Checkpoint policy after step 20
+INFO 2026-12-18 17:05:56 n\_torch.py:299 Model weights successfully saved to <PROJECT>\outputs\checkpoints\v2_smoke_test\attempt_1\checkpoints\000020\pretrained_model!
+
+Training: 100%|##########| 20/20 [00:32<00:00,  1.62s/step]
+INFO 2026-12-18 17:05:57 t_train.py:1019 End of training
