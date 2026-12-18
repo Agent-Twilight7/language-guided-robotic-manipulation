@@ -18,3 +18,7 @@ data/*
 *.safetensors
 *.npz
 outputs/pipeline.log
+
+# personal planning notes (kept locally, not published)
+plan.md
+docs/interview_notes.md
