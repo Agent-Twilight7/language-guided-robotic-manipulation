@@ -2,7 +2,7 @@
   "name": "smoke_test",
   "pretrained_model": "lerobot/smolvla_base",
   "dataset": "lerobot/svla_so100_pickplace",
-  "split_file": "configs/split.json",
+  "split_file": "configs/split_v1.json",
   "train_fraction": 1.0,
   "steps": 20,
   "warmup_steps": 2,

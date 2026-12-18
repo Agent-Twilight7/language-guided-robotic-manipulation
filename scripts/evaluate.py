@@ -38,7 +38,7 @@ def main() -> None:
     p.add_argument("--run-dir", help="Training output dir: evaluate every checkpoint in it")
     p.add_argument("--name", required=True, help="Results go to outputs/metrics/<name>/")
     p.add_argument("--dataset", default="lerobot/svla_so100_pickplace")
-    p.add_argument("--split", default="configs/split.json")
+    p.add_argument("--split", default="configs/split_v2.json")
     p.add_argument("--subset", default="val", choices=["val", "train"])
     p.add_argument("--frame-stride", type=int, default=10)
     p.add_argument("--batch-size", type=int, default=8)

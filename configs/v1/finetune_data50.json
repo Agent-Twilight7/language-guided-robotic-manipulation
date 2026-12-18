@@ -2,7 +2,7 @@
   "name": "finetune_data50",
   "pretrained_model": "lerobot/smolvla_base",
   "dataset": "lerobot/svla_so100_pickplace",
-  "split_file": "configs/split.json",
+  "split_file": "configs/split_v1.json",
   "train_fraction": 0.5,
   "steps": 5000,
   "warmup_steps": 500,

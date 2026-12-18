@@ -46,6 +46,51 @@ def subsample_train_episodes(train_episodes: list[int], fraction: float, seed: i
     return sorted(shuffled[:n])
 
 
+def make_stratified_split(
+    groups: dict[str, list[int]], n_val_per_group: int = 2, seed: int = 42
+) -> dict[str, list[int]]:
+    """Hold out `n_val_per_group` episodes from every group (e.g. every cube start position).
+
+    Every group is then equally represented in validation, so no group's difficulty can dominate
+    the validation score.
+    """
+    rng = random.Random(seed)
+    train, val = [], []
+    for name in sorted(groups, key=int):
+        eps = sorted(int(e) for e in groups[name])
+        if len(eps) <= n_val_per_group:
+            raise ValueError(f"group {name} has {len(eps)} episodes; need more than {n_val_per_group}")
+        rng.shuffle(eps)
+        val += eps[:n_val_per_group]
+        train += eps[n_val_per_group:]
+    return {"train": sorted(train), "val": sorted(val)}
+
+
+def balanced_nested_subsets(
+    train_episodes: list[int], groups: dict[str, list[int]], per_group_sizes: list[int], seed: int = 42
+) -> dict[int, list[int]]:
+    """Training subsets with the same number of episodes from every group, nested by size.
+
+    One fixed random order is drawn per group; a subset of size k per group takes the first k of
+    that order, so the 2-per-group subset is contained in the 4-per-group subset, and so on.
+    Returns {total_size: sorted episode list}.
+    """
+    rng = random.Random(seed)
+    train = set(train_episodes)
+    orders = {}
+    for name in sorted(groups, key=int):
+        eps = sorted(int(e) for e in groups[name] if int(e) in train)
+        rng.shuffle(eps)
+        orders[name] = eps
+    subsets = {}
+    for k in sorted(per_group_sizes):
+        if any(len(o) < k for o in orders.values()):
+            raise ValueError(f"some group has fewer than {k} training episodes")
+        eps = sorted(e for o in orders.values() for e in o[:k])
+        subsets[len(eps)] = eps
+    return subsets
+
+
 def save_split(split: dict, path: str | Path) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -56,4 +101,7 @@ def load_split(path: str | Path) -> dict:
     split = json.loads(Path(path).read_text())
     if set(split["train"]) & set(split["val"]):
         raise ValueError(f"Split file {path} has overlapping train/val episodes.")
+    for name, eps in split.get("train_subsets", {}).items():
+        if not set(eps) <= set(split["train"]):
+            raise ValueError(f"Split file {path}: train subset {name} is not inside the training set.")
     return split

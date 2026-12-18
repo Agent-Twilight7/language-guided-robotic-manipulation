@@ -1,10 +1,9 @@
 {
-  "name": "finetune_holdout_pos1",
+  "name": "finetune_data25",
   "pretrained_model": "lerobot/smolvla_base",
   "dataset": "lerobot/svla_so100_pickplace",
-  "split_file": "configs/split.json",
-  "train_fraction": 1.0,
-  "exclude_position_groups": [1],
+  "split_file": "configs/split_v1.json",
+  "train_fraction": 0.25,
   "steps": 5000,
   "warmup_steps": 500,
   "batch_size": 16,
