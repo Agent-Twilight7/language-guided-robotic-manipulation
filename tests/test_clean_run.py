@@ -61,3 +61,15 @@ def test_valid_run_is_skipped(fake):
     scripts += [OK]
     assert train.clean_run(CFG, [0], max_attempts=2) == 0
     assert train.clean_run(CFG, [0], max_attempts=2) == 0  # second call: nothing left to pop
+
+
+def test_attempt_killed_before_any_checkpoint_is_recorded(fake):
+    root, scripts = fake
+    log = root / "outputs/metrics/fake/train.log"
+    log.parent.mkdir(parents=True)
+    log.write_text("\n===== attempt 1 (fresh start, 2026-01-01 00:00:00) =====\n5/20 [00:01<00:01]\n")
+    scripts += [OK]
+    assert train.clean_run(CFG, [0], max_attempts=2) == 0
+    s = status(root)
+    assert s["attempt"] == 2 and s["checkpoint"].endswith("attempt_2/checkpoints/000020/pretrained_model")
+    assert s["interruptions"] == [{"attempt": 1, "exit_code": None, "reason": "killed (no status recorded)"}]

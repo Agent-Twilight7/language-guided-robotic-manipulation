@@ -114,13 +114,17 @@ def clean_run(cfg: dict, train_eps: list[int], max_attempts: int) -> int:
         return 1
 
     steps = int(cfg["steps"])
-    previous = sorted(base_dir.glob("attempt_*")) if base_dir.exists() else []
+    # Earlier attempts: attempt directories and "===== attempt N" headers in train.log (an attempt
+    # killed before its first checkpoint leaves no directory, but always leaves a log header).
+    previous = {int(d.name.split("_")[1]) for d in base_dir.glob("attempt_*")} if base_dir.exists() else set()
+    if (meta_dir / "train.log").exists():
+        text = (meta_dir / "train.log").read_text(encoding="utf-8", errors="replace")
+        previous |= {int(n) for n in re.findall(r"^===== attempt (\d+) ", text, flags=re.M)}
     interruptions = (status or {}).get("interruptions", [])
-    for d in previous:  # attempts from an earlier, killed session that left no status entry
-        if not any(i["attempt"] == int(d.name.split("_")[1]) for i in interruptions):
-            interruptions.append({"attempt": int(d.name.split("_")[1]), "exit_code": None,
-                                  "reason": "killed (no status recorded)"})
-    first_attempt = len(previous) + 1
+    for n in sorted(previous):  # attempts from an earlier, killed session that left no status entry
+        if not any(i["attempt"] == n for i in interruptions):
+            interruptions.append({"attempt": n, "exit_code": None, "reason": "killed (no status recorded)"})
+    first_attempt = max(previous, default=0) + 1
     meta_dir.mkdir(parents=True, exist_ok=True)
     write_json(environment_info(), meta_dir / "environment.json")
     base = {"name": name, "seed": cfg["seed"], "steps": steps, "batch_size": cfg["batch_size"],
